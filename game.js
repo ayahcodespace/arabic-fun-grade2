@@ -140,9 +140,10 @@ function intro(){
   stop();$('nav').hidden=true;
   $('#app').innerHTML=`<div class="uni"><b>جامعة المنوفية</b><b>كلية التربية النوعية</b><b>قسم معلم حاسب آلي ذوي الاحتياجات الخاصة</b></div>
   <h1>مرحباً بكم 👋</h1>
-  <p class="intro">تتقدم الطالبات:<b>آية عبدالله سعيد</b> و<b>ريم وحيد محمد</b> و<b>ريهام وحيد محمد</b> بتقديم هذه اللعبة لكم.</p>
+  <p class="intro">تتقدم الطالبات:<b>آية عبدالله سعيد</b> 
+  و<b>ريم وحيد محمد</b> و<b>ريهام وحيد محمد</b> بتقديم هذه اللعبة لكم.</p>
   <p class="intro">لعبة تعليمية عن منهج اللغة العربية للصف الثاني الابتدائي لذوي الإعاقة الفكرية.</p>
-  <div class="box"><h3>إعداد الطلاب</h3><p class="nm">عبد الله سعيد.</p><div class="row"><p class="nm">ريم وحيد محمد.</p><p class="nm">ريهام وحيد محمد.</p></div></div>
+  <div class="box"><h3>إعداد الطالبات </h3><p class="nm">آية عبدالله سعيد.</p><div class="row"><p class="nm">ريم وحيد محمد.</p><p class="nm">ريهام وحيد محمد.</p></div></div>
   <div class="box"><h3>إشراف</h3><p class="nm">أ.د/ سعيد الأعصر.</p></div>
   <div class="box"><h3>إشراف</h3><div class="row"><p class="nm">أ/ محمود سراب.</p><p class="nm">أ/ شيماء رضا.</p></div></div>
   <button class="big" id="go">🎮 الدخول إلى اللعبة</button>`;
