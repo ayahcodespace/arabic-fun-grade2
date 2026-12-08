@@ -1,5 +1,5 @@
 /* الألوان والخط: غيّريهم من هنا */
-:root{--sea:#1f9fbf;--sand:#fff1c9;--coral:#ff6b4a;--grass:#3db36b;--ink:#243447}
+:root{--sea:#0b6e8a;--sand:#fff9e6;--coral:#d9482b;--grass:#1f8a4c;--ink:#1f2a44}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--sand);color:var(--ink);font-family:"Simplified Arabic",Tahoma,Arial,sans-serif;font-size:24px;text-align:center}
@@ -72,3 +72,18 @@ nav button{flex:1;max-width:260px;font-size:24px;padding:8px 6px}
 .wd.right,.pc.right{border-color:var(--grass);background:#e4f8ea}
 .mb .art{width:80px;height:80px}
 .mb .em{font-size:64px;line-height:1}
+
+/* ألوان هادية متناسقة وتباين عالي (تظهر كويس في الإضاءة القوية) */
+.grid .card:nth-child(6n+1){background:#dff0fb}
+.grid .card:nth-child(6n+2){background:#fde5dc}
+.grid .card:nth-child(6n+3){background:#def3e4}
+.grid .card:nth-child(6n+4){background:#fff0c2}
+.grid .card:nth-child(6n+5){background:#ebe3f8}
+.grid .card:nth-child(6n+6){background:#d9f1ee}
+/* صفحة البداية */
+.uni{display:flex;flex-direction:column;gap:2px;font-size:24px;line-height:1.5;background:var(--sea);color:#fff;border-radius:20px;padding:12px 18px;width:100%}
+.intro{font-size:26px;margin:0;line-height:1.7;max-width:700px}
+.box{width:100%;max-width:700px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:8px 14px}
+.box h3{margin:0 0 4px;color:var(--coral);font-size:28px}
+.nm{margin:2px 0;font-size:26px;font-weight:bold}
+.row{display:flex;gap:2px 24px;justify-content:center;flex-wrap:wrap}

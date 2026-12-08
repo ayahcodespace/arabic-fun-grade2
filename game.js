@@ -116,7 +116,7 @@ const G=[
 {n:'طويل ولا قصير',e:'📏',f:s=>s.g=='len'},
 {n:'إشارة المرور',e:'🚦',f:s=>s.g=='tl'},
 {n:'الأناشيد',e:'🎵',f:s=>s.t=='n'||s.g=='n'}];
-const WR=['حاول تاني!','قربت! جرّب تاني','مش مشكلة، جرّب تاني 💪'];
+const WR=['إجابة خاطئة، حاول تاني','قربت! جرّب تاني','مش مشكلة، جرّب تاني 💪'];
 
 /* ===== الأدوات ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -125,13 +125,30 @@ let gi=0,li=0,S=[],si=0,stars=0,pr=0,wr=0,mute=false,multi=true,ctx;
 let cur,tok=0;
 const stop=()=>{tok++;if(cur){cur.pause();cur=null}};
 const play=async id=>{stop();const my=tok;for(const e of ['mp3','mp4','m4a','wav','ogg']){const a=new Audio(`sounds/${id}.${e}`);cur=a;try{await a.play();return}catch(x){if(my!=tok)return}}cur=null;const f=$('#fb');f.className='try';f.textContent='الصوت مش شغال'};
-const tone=(f,t,d)=>{if(mute)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+t;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.25,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}};
-const good=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
-const bad=()=>{tone(300,0,.2);tone(240,.18,.3)};
+const tone=(f,t,d,ty='sine',v=.25)=>{if(mute)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+t;o.frequency.value=f;o.type=ty;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}};
+const has={};
+const sfx=(id,fb)=>{if(mute)return;if(has[id]===false)return fb();const a=new Audio('sounds/'+id+'.mp3');a.play().then(()=>has[id]=true).catch(()=>{has[id]=false;fb()})};
+const chime=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
+const clap=()=>{if(mute)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const r=ctx.sampleRate,n=r*1.4|0,b=ctx.createBuffer(1,n,r),d=b.getChannelData(0);for(let i=0;i<n;i++){const t=i/r;d[i]=(Math.random()*2-1)*Math.pow(Math.max(0,Math.sin(t*55+Math.sin(t*131)*3)),3)*(1-t/1.4)}const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2000;g.gain.value=1.2;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start()}catch(e){}};
+const good=()=>sfx('right',()=>{chime();clap()});
+const bad=()=>sfx('wrong',()=>{tone(260,0,.22,'sawtooth',.12);tone(190,.2,.45,'sawtooth',.12)});
 const burst=()=>{for(let i=0;i<14;i++){const e=document.createElement('span');e.className='cf';e.textContent=['⭐','🎉','✨','🌟'][i%4];e.style.left=Math.random()*92+'%';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}};
 const oops=()=>{bad();wr++;const f=$('#fb');f.className='try';f.textContent='🤔 '+WR[wr%3]};
 
 /* ===== الشاشات ===== */
+function intro(){
+  stop();$('nav').hidden=true;
+  $('#app').innerHTML=`<div class="uni"><b>جامعة المنوفية</b><b>كلية التربية النوعية</b><b>قسم معلم حاسب آلي ذوي الاحتياجات الخاصة</b></div>
+  <h1>مرحباً بكم 👋</h1>
+  <p class="intro">تتقدم الطالبات:<b>آية عبدالله سعيد</b> و<b>ريم وحيد محمد</b> و<b>ريهام وحيد محمد</b> بتقديم هذه اللعبة لكم.</p>
+  <p class="intro">لعبة تعليمية عن منهج اللغة العربية للصف الثاني الابتدائي لذوي الإعاقة الفكرية.</p>
+  <div class="box"><h3>إعداد الطلاب</h3><p class="nm">عبد الله سعيد.</p><div class="row"><p class="nm">ريم وحيد محمد.</p><p class="nm">ريهام وحيد محمد.</p></div></div>
+  <div class="box"><h3>إشراف</h3><p class="nm">أ.د/ سعيد الأعصر.</p></div>
+  <div class="box"><h3>إشراف</h3><div class="row"><p class="nm">أ/ محمود سراب.</p><p class="nm">أ/ شيماء رضا.</p></div></div>
+  <button class="big" id="go">🎮 الدخول إلى اللعبة</button>`;
+  $('#go').onclick=home;
+}
+
 function home(){
   stop();
   $('nav').hidden=true;
@@ -173,7 +190,7 @@ function rx(s,hd){
       const bd=$('#bd').getBoundingClientRect(),a=sel.getBoundingClientRect(),c=b.getBoundingClientRect();
       $('#ov').innerHTML+=`<line x1="${a.left-bd.left}" y1="${a.top+a.height/2-bd.top}" x2="${c.right-bd.left}" y2="${c.top+c.height/2-bd.top}" stroke="${['#ff6b4a','#1f9fbf','#3db36b','#a66bd6'][n%4]}" stroke-width="8" stroke-linecap="round"/>`;
       sel.disabled=b.disabled=true;sel.classList.remove('sel');sel.classList.add('right');b.classList.add('right');sel=null;n++;$('#fb').textContent='';
-      n==s.p.length?win():good();
+      n==s.p.length?win():chime();
     }else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');oops()}
   });
 }
@@ -224,4 +241,4 @@ function end(){
 $('#prev').onclick=()=>{si>0?(si--,show()):multi?pick(gi):home()};
 $('#next').onclick=()=>{si++;show()};
 $('#home').onclick=home;
-home();
+intro();;
